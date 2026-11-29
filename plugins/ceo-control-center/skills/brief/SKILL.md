@@ -42,9 +42,9 @@ goals), `cc_dashboard`, `cc_get_doc` for each lane (`kind:"lane"`), `decision`/`
    Why: tomorrow reads it back.
 5. **Agent work and offers**: first do accepted agent work (`cc_list_tasks {owner:"agent", need:"do"}`;
    an accepted offer becomes one) that can be done read-only: drafts go into prep notes or a `review`
-   task, never sent; close each with a note of what was done. Then up to 3 new offers for goals that
+   task, never sent; close each with a note of what was done. Then at most 1 new offer, for a goal that
    moved or stalled: `cc_add_tasks` need `offer`, key `suggest:<goal>:<slug>`, `outcome`, `src_type:"brief"`.
-   Keep open offers at 7 or fewer (`cc_list_tasks {need:"offer"}`); never re-file a discarded key. Zero is fine.
+   Keep open offers at 2 or fewer (0 of 4 were accepted 11-16 to 11-29; unread offers are noise) (`cc_list_tasks {need:"offer"}`); never re-file a discarded key. Zero is fine.
    **One offer, one place**: work belonging to an existing task goes in that task's `offer`
    (`cc_update_task {id, fields:{offer}}`), not a new offer.
 6. **Prep** (the user walks in prepared and focused on outcomes). After choosing Today's 3: open tasks due
@@ -80,8 +80,11 @@ never cheerleading: founding is lonely and real progress is the motivation that 
 ### Today's 3
 Each starts with the goal it serves, then ids and why; pick what moves a number toward a target (a first
 call, a PoC, an intro). Cover all goals across the brief; a goal with no item gets one line on its next
-move. At least one is a **forward move with no task yet**: file it (`cc_add_tasks`, `by:"agent"`,
-`src_type:"brief"`, key `brief:<date>:<slug>`, `src_quote` = why) so it has an id. Show each outcome as
+move. **Reuse before filing:** if an open task already covers the move, pick it and sharpen its `next`
+(`cc_update_task`) instead of filing a new one; `cc_add_tasks` now rejects agent tasks that restate an open
+one. File a new task (`by:"agent"`, `src_type:"brief"`, key `brief:<date>:<slug>`, `src_quote` = why) only
+for a forward move nothing covers, and none when dropping is above 10. Why: the brief filed faster than
+work closed (11-16 to 11-29: open 29 to 62, brief 15 filed / 2 closed). Show each outcome as
 `=> <result>` (what done looks like, not the activity). Each item and each prep note ends with "I can: ..."
 (one concrete thing Claude can do; also set it as the task's `offer`). The team goal gets a concrete next
 move daily; once a week suggest one founder-peer touchpoint as a light `team` task. Product, learn, ops
