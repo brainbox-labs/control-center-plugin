@@ -62,6 +62,14 @@ Key `granola:<meetingId>:<slug>`.
 **Gmail**: threads after the cursor, excluding promotions, social, forums. Skip newsletters, receipts,
 notifications, DMARC reports, invite bots and cold pitches to the user. Don't use unread status: read
 mail can still owe a reply.
+**Filter in the search query, before reading anything.** Build the query as `after:<cursor>
+-category:promotions -category:social -category:forums` plus `-from:<sender>` for every sender or domain on the
+`me` note's ignore list, plus these built-in bot senders: `-from:npmjs.com -from:github.com
+-from:noreply -from:no-reply -from:notifications -from:donotreply -from:mailer-daemon`. Never `get_thread` a
+thread whose sender or subject (from the search snippet) matches the ignore list or those patterns. When the user
+says "don't read X", add X to the ignore list in `me` with `cc_save_doc` right away, so the rule survives.
+Why: opening bot mail burns the budget and tempts false tasks (feedback: "we should not read emails like npm").
+A real person writing from a noreply-style address is rare; if the snippet clearly shows one, read it.
 - last message from a real person who expects something, user hasn't replied -> `reply` (message date in `note`)
 - user's sent mail promising something ("I'll send...") -> `do`
 - user asked for something, unanswered -> `wait`
