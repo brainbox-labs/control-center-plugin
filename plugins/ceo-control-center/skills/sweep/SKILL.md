@@ -99,6 +99,19 @@ abstract. Why: the user decides what to build and sell; skip trivia.
 3. If one fits: `cc_update_task {id:<idea>, note:"from reading #<id>: <takeaway>"}`. A note, not progress.
 4. Clear the flag: `cc_update_task {id, fields:{next:null}}`. That marks it answered.
 
+## 2bb. Competitor watch (weekly)
+`cc_get_doc {kind:"note", key:"competitors"}`. Missing: skip. If `Last checked` is under 7 days ago: skip
+(it runs once a week, on whichever sweep first sees it stale). Otherwise, for each entry on the list: WebSearch
+`<name> funding OR launch OR pricing` (WebFetch its `url` if WebSearch isn't available), and if an entry has
+`url: _find once_`, find its site and save it. Keep only items dated since `Last checked` that match "What
+counts as a change" in the note. Then `cc_save_doc` the note (same file, only `url`, `Last seen`,
+`Last checked` and the Log change): one dated Log line with a link per real change, newest first.
+Only when a change touches one of the three goals (a funded player copies our wedge, a competitor lands a
+customer we're chasing, an acquirer moves): file one `cc_add_tasks` (`by:"agent"`, need `decide` or `read`, lane
+`learn`, key `comp:<name>:<yyyy-mm-dd>`, `src_url` = the article) with a concrete `next`. Never one task per
+competitor, never a task for "nothing changed" (silence is a good result). Why: the founder asked to keep tab on
+competition (2026-12-01); a weekly pass costs little, and a daily one would only produce noise.
+
 ## 2c. The agents
 Run the `agents` skill: every active agent works its assigned tasks, then picks up what it can in its lanes,
 and hands each back as `review`. Tasks still owned by the generalist `agent` with an `ask` are done the same
