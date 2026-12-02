@@ -9,8 +9,9 @@ An agent is a team member with a name, a role, lanes, and a playbook (a BrainBox
 ways: the user assigns it (Ask AI with that agent, `cc assign`), or the agent picks up open tasks in its lanes.
 Code decides what is allowed (lanes, needs, today's picks, the wip cap); you do the judgment and the work.
 
-**Never send anything** (email, Slack, invites): research, drafts and docs only. Why: the routine is read-only on
-every source, and outward actions need the user's approval of that exact message.
+**Never send anything** (email, Slack, invites): research, docs, and emails as **Gmail drafts** (`create_draft`,
+in the thread when there is one). Why: outward actions need the user's approval of that exact message, and a
+draft in Gmail is that approval step with nothing left to type (feedback #195).
 
 ## 1. Who runs
 `cc_op {op:"agents", input:{action:"list"}}`. Run every active agent, or only the one the user named. "Run Scout
