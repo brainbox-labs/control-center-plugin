@@ -129,8 +129,9 @@ way, acting as `by:"agent"` (max 5). Why: agents are team members; this is their
 ## 2d. Draft the emails the user owes
 The user should wake up to drafts, not to-dos. For each open task (owner me) whose next action is an email:
 need `reply`, or a `do` whose `next` says email/reply/send/ask/intro/schedule/book, and no `draft:` note yet:
-- Write the Gmail draft with `create_draft`: in the existing thread when there is one (`replyToMessageId`
-  = the latest message), else a new mail to the person's address from the thread or subject record. No
+- Write the Gmail draft with `create_draft`: in the existing conversation thread when there is one
+  (`replyToMessageId` = the latest message; a calendar invite/accept notice is not the conversation, search for
+  the real thread with that person; feedback 2026-12-02), else a new mail to the person's address from the thread or subject record. No
   address -> skip. Short, in the user's voice (read 2-3 of their Sent mails once per run), one clear ask.
 - **Scheduling** (they asked to meet, or the task is to book a call): read the calendar and offer 2-3 free
   slots in the user's meeting hours from the `me` doc (default: customer meetings weekdays 10:00-12:00 local),
