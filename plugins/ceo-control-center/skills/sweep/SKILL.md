@@ -133,6 +133,10 @@ need `reply`, or a `do` whose `next` says email/reply/send/ask/intro/schedule/bo
   (`replyToMessageId` = the latest message; a calendar invite/accept notice is not the conversation, search for
   the real thread with that person; feedback 2026-12-02), else a new mail to the person's address from the thread or subject record. No
   address -> skip. Short, in the user's voice (read 2-3 of their Sent mails once per run), one clear ask.
+- **Playbook first**: once per run, `cc_op {op:"brain", input:{action:"skills"}}`. If a skill fits the
+  situation (e.g. `investor-pass-reply` when an investor passed), fetch it with `{action:"skill", name}` and
+  follow its draft and its record-keeping steps. Why: the founder writes how a situation is handled once, in
+  the brain, and every draft should follow it (2026-12-03). No brain connected: skip quietly.
 - **Scheduling** (they asked to meet, or the task is to book a call): read the calendar and offer 2-3 free
   slots in the user's meeting hours from the `me` doc (default: customer meetings weekdays 10:00-12:00 local),
   within the next 5 business days. If they sent a booking link, don't draft; set `next` to "book <link>,
