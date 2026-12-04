@@ -77,8 +77,13 @@ A real person writing from a noreply-style address is rare; if the snippet clear
 Key `gmail:<threadId>`.
 
 **Calendar** (now to +48h): an external customer, investor or partner meeting with no prep task ->
-`do` "Prep for <meeting>", `due` the meeting date, key `cal:<eventId>:prep`. Internal and recurring
-meetings are noise.
+`do` "Prep for <meeting>", `due` the meeting's start as an ISO UTC datetime, key `cal:<eventId>:prep`.
+Why: every `cal:` task due today shows in the Focus card with its time and Prep button (feedback #206),
+so the key and start time are what put a meeting in front of the user. Use the real event id: if a
+scheduling task already carries the prep, re-key it (`cc_update_task`) or file the `cal:` task; closing
+"send the invite" must not hide the call. An event the user made with no guests but a person's name in
+the title ("DNA - mohit") is a likely meeting: file it the same way. Internal and recurring meetings
+are noise.
 
 **Slack**: mentions of the user's Slack id and their DMs, after the cursor; same rules as Gmail. Key
 `slack:<channel>:<ts>`. Search the mention as a plain keyword (`<@ID> after:<date>`). Why: `to:@name`
